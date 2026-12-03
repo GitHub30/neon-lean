@@ -2,8 +2,8 @@
 
 NEON LEAN (https://github30.github.io/neon-lean/) is an interactive educational web game that teaches theorem proving and formal verification in Lean 4 (https://lean-lang.org/).
 
-## 1. What Makes NEON LEAN Authentic to Lean 4
-NEON LEAN embeds a client-side symbolic Lean 4 tactic proof kernel (`src/engine/expr.js`, `src/engine/tactics.js`) featuring:
+## 1. How NEON LEAN Approximates Lean 4
+NEON LEAN embeds a client-side, Lean-like tactic engine written in JavaScript (`src/engine/expr.js`, `src/engine/tactics.js`). It is an approximation of Lean 4, not the real Lean kernel: it is sound-first but incomplete, so exported proofs should be re-checked in real Lean (https://live.lean-lang.org/). It features:
 - Recursive-descent parser supporting both Unicode (`→`, `↔`, `∧`, `∨`, `¬`, `≤`, `≥`, `≠`, `∀`, `∃`, `←`) and ASCII (`->`, `<->`, `/\`, `\/`, `~`, `<=`, `>=`, `!=`, `forall`, `exists`, `<-`).
 - Exact `BigInt` arithmetic & bitwise evaluation and capture-avoiding substitution (`substVar`).
 - Authentic Lean 4 definitional reduction (`n + 0` reduces definitionally to `n` on `Nat`, while `0 + n` requires induction or `Nat.zero_add`).

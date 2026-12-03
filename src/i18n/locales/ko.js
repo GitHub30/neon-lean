@@ -300,7 +300,7 @@ export default {
       },
       {
         "q": "게임에서 완성한 코드를 실제 Lean 4에서 실행할 수 있나요?",
-        "a": "네. 모든 스테이지는 실제 Lean 4 문법을 따르며 \".lean 복사\" 버튼으로 공식 Lean 4 Playground(live.lean-lang.org)에 바로 붙여넣어 검증할 수 있습니다."
+        "a": "대부분 그대로 동작하지만 보장되지는 않습니다. 게임 속 증명 엔진은 실제 Lean이 아니라 Lean 4 전술의 일부를 JavaScript로 다시 구현한 것이라 동작이 다를 수 있습니다. 증명을 마친 뒤 \".lean 복사\"로 내보낸 코드를 Lean 4 Web(live.lean-lang.org)에 붙여넣어 실제 Lean으로 확인하세요."
       }
     ],
     "footerNote": "Lean 4 인터랙티브 정리 증명 게임 · 오픈 교육 프로젝트",

@@ -300,7 +300,7 @@ export default {
       },
       {
         "q": "Mã chứng minh tạo ra có chạy được trên Lean 4 thật không?",
-        "a": "Có. Mọi màn chơi đều tuân theo cú pháp Lean 4 thực tế — chỉ cần nhấn \"Sao chép .lean\" và dán thẳng vào Lean 4 Playground chính thức (live.lean-lang.org)."
+        "a": "Phần lớn là chạy được, nhưng không được đảm bảo. Bộ máy chứng minh trong game không phải Lean thật mà là bản viết lại bằng JavaScript của một phần các tactic Lean 4, nên hành vi có thể khác. Sau khi chứng minh xong, hãy nhấn \"Sao chép .lean\" và dán mã vào Lean 4 Web (live.lean-lang.org) để kiểm tra bằng Lean thật."
       }
     ],
     "footerNote": "Trò chơi Chứng minh Định lý Lean 4 · Dự án Giáo dục Mở",

@@ -1,6 +1,6 @@
 # NEON LEAN — Interactive Lean 4 Theorem Proving Game
 
-> NEON LEAN is a free, open-source fullscreen Progressive Web App (PWA) for learning the Lean 4 programming language and proof assistant (https://lean-lang.org/) through a real symbolic tactic engine, live Lean InfoView, 24 progressive campaign stages, a 60-second Speed Proof Arcade, and a searchable 15-tactic Codex.
+> NEON LEAN is a free, open-source fullscreen Progressive Web App (PWA) for learning the Lean 4 programming language and proof assistant (https://lean-lang.org/) through a Lean-like tactic engine written in JavaScript (an approximation, not the real Lean kernel; exported proofs should be re-checked at https://live.lean-lang.org/), live Lean InfoView, 24 progressive campaign stages, a 60-second Speed Proof Arcade, and a searchable 15-tactic Codex.
 
 - Live App: https://github30.github.io/neon-lean/
 - Full AI/LLM Reference: https://github30.github.io/neon-lean/llms-full.txt

@@ -300,7 +300,7 @@ export default {
       },
       {
         "q": "Can I run my proofs in real Lean 4?",
-        "a": "Yes. Every stage uses authentic Lean 4 syntax—click \"Copy .lean\" after proving a theorem and paste directly into the official Lean 4 Playground (live.lean-lang.org)."
+        "a": "Usually, but it is not guaranteed. The in-game engine is not real Lean: it is a JavaScript reimplementation of a subset of Lean 4 tactics, so behavior can differ. After proving a theorem, click \"Copy .lean\" and paste the code into Lean 4 Web (live.lean-lang.org) to check it with real Lean."
       }
     ],
     "footerNote": "Interactive Lean 4 Proof Game · Open Educational Project",

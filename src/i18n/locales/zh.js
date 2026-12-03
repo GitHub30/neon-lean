@@ -300,7 +300,7 @@ export default {
       },
       {
         "q": "游戏生成的证明能在真正的 Lean 4 中运行吗？",
-        "a": "可以。所有关卡均采用真实 Lean 4 语法，通关后可点击“复制 .lean”直接粘贴到官方 Lean 4 Playground (live.lean-lang.org) 验证。"
+        "a": "大多数可以，但不作保证。游戏内的证明引擎并不是真正的 Lean，而是用 JavaScript 重新实现的部分 Lean 4 策略，行为可能有所不同。通关后点击“复制 .lean”，将代码粘贴到 Lean 4 Web (live.lean-lang.org)，用真正的 Lean 进行验证。"
       }
     ],
     "footerNote": "Lean 4 互动定理证明游戏 · 开源教育项目",

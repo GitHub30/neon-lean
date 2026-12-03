@@ -594,21 +594,176 @@ export function rewriteSubexpr(expr, pattern, replacement) {
   }
 }
 
+const REL_OPS = new Set(['=', '≠', '<', '≤', '>', '≥']);
+const STAMPABLE_DOMAINS = new Set(['Nat', 'Int', 'BitVec']);
+
+function normDomain(t) {
+  if (!t) return null;
+  return t.startsWith('BitVec') ? 'BitVec' : t;
+}
+
 /**
- * Determine domain type ('Nat' | 'Int' | 'BitVec' | 'other') of an expression from hypothesis context.
+ * Determine domain type ('Nat' | 'Int' | 'BitVec' | 'other') of an expression.
+ *
+ * Evidence, in order of authority:
+ *   1. `dom` stamps put on numerals / bound variables by `elaborateDomains` when the
+ *      hypothesis or goal was first created (like Lean elaborating `3 - 5 : Int`).
+ *      Stamps survive `rw`, `exists` and other rewrites, so a goal that LOSES all of
+ *      its variables (e.g. `a = 3 - 5` with `a : Int` rewritten to `0 = 3 - 5`) is
+ *      still evaluated in `Int`, never silently re-read as `Nat`.
+ *   2. Types of free variables from the hypothesis context.
+ *   3. Ground literals with no evidence at all default to `Nat` (Lean 4 default).
  */
 export function inferNumericDomain(expr, varTypes = null) {
   if (!expr) return 'Nat';
-  const vars = collectVars(expr);
-  let domain = null;
-  for (const v of vars) {
-    const t = varTypes?.get(v) || null;
-    if (!t) return 'unknown';
-    const norm = t.startsWith('BitVec') ? 'BitVec' : t;
-    if (domain && domain !== norm) return 'mixed';
-    domain = norm;
+  const domains = new Set();
+  let unknown = false;
+  const walk = (e, bound) => {
+    if (!e || typeof e !== 'object') return;
+    switch (e.kind) {
+      case 'Num':
+        if (e.dom) domains.add(e.dom);
+        return;
+      case 'Var': {
+        if (e.dom) {
+          domains.add(e.dom);
+          return;
+        }
+        if (bound.has(e.name)) {
+          domains.add(normDomain(bound.get(e.name)));
+          return;
+        }
+        const t = varTypes?.get(e.name) || null;
+        if (!t) {
+          unknown = true;
+          return;
+        }
+        domains.add(normDomain(t));
+        return;
+      }
+      case 'Field':
+        walk(e.target, bound);
+        return;
+      case 'Not':
+      case 'BoolNot':
+      case 'Neg':
+        walk(e.expr, bound);
+        return;
+      case 'Imp':
+      case 'Iff':
+      case 'And':
+      case 'Or':
+      case 'BinOp':
+        walk(e.left, bound);
+        walk(e.right, bound);
+        return;
+      case 'App':
+        walk(e.fn, bound);
+        walk(e.arg, bound);
+        return;
+      case 'Forall':
+      case 'Exists': {
+        const nb = new Map(bound);
+        nb.set(e.binder, e.binderType);
+        walk(e.body, nb);
+        return;
+      }
+      default:
+        return;
+    }
+  };
+  walk(expr, new Map());
+  if (unknown) return 'unknown';
+  if (domains.size > 1) return 'mixed';
+  return domains.size === 1 ? [...domains][0] : 'Nat'; // Ground numeric literals default to Nat in Lean 4
+}
+
+function stampNumerals(e, domain) {
+  if (!e || typeof e !== 'object') return;
+  switch (e.kind) {
+    case 'Num':
+      if (!e.dom) e.dom = domain;
+      return;
+    case 'Field':
+      stampNumerals(e.target, domain);
+      return;
+    case 'Neg':
+    case 'BoolNot':
+      stampNumerals(e.expr, domain);
+      return;
+    case 'BinOp':
+      stampNumerals(e.left, domain);
+      stampNumerals(e.right, domain);
+      return;
+    case 'App':
+      stampNumerals(e.fn, domain);
+      stampNumerals(e.arg, domain);
+      return;
+    default:
+      return;
   }
-  return domain || 'Nat'; // Ground numeric literals default to Nat in Lean 4
+}
+
+/**
+ * Elaboration-time typing, done ONCE when a hypothesis / goal / witness enters the proof state:
+ *  - variables bound by `∀` / `∃` are stamped with their binder type (so a binder that shadows
+ *    a context variable of another type, e.g. `(x : Nat) ⊢ ∀ x : Int, …`, keeps its own type);
+ *  - every numeral inside a relation (`=`, `<`, …) is stamped with that relation's domain.
+ * Mutates and returns `expr` (call it on freshly parsed / cloned ASTs only).
+ */
+export function elaborateDomains(expr, varTypes = null, bound = new Map()) {
+  if (!expr || typeof expr !== 'object') return expr;
+  switch (expr.kind) {
+    case 'Var':
+      if (!expr.dom && bound.has(expr.name)) {
+        const d = normDomain(bound.get(expr.name));
+        if (d) expr.dom = d;
+      }
+      return expr;
+    case 'Forall':
+    case 'Exists': {
+      const nb = new Map(bound);
+      nb.set(expr.binder, expr.binderType);
+      elaborateDomains(expr.body, varTypes, nb);
+      return expr;
+    }
+    case 'BinOp':
+      elaborateDomains(expr.left, varTypes, bound);
+      elaborateDomains(expr.right, varTypes, bound);
+      if (REL_OPS.has(expr.op)) {
+        const d = inferNumericDomain(expr, varTypes);
+        if (STAMPABLE_DOMAINS.has(d)) stampNumerals(expr, d);
+      }
+      return expr;
+    case 'Field':
+      elaborateDomains(expr.target, varTypes, bound);
+      return expr;
+    case 'Not':
+    case 'BoolNot':
+    case 'Neg':
+      elaborateDomains(expr.expr, varTypes, bound);
+      return expr;
+    case 'Imp':
+    case 'Iff':
+    case 'And':
+    case 'Or':
+      elaborateDomains(expr.left, varTypes, bound);
+      elaborateDomains(expr.right, varTypes, bound);
+      return expr;
+    case 'App':
+      elaborateDomains(expr.fn, varTypes, bound);
+      elaborateDomains(expr.arg, varTypes, bound);
+      return expr;
+    default:
+      return expr;
+  }
+}
+
+/** Stamp a user-supplied term (e.g. an `exists` witness) with the numeric domain it is elaborated at. */
+export function elaborateTermAt(term, typeStr) {
+  const d = normDomain(typeStr);
+  if (STAMPABLE_DOMAINS.has(d)) stampNumerals(term, d);
+  return term;
 }
 
 /**
@@ -636,7 +791,7 @@ export function evalDefEq(expr, varTypes = null, domainHint = null) {
     case 'Neg': {
       const inner = evalDefEq(expr.expr, varTypes, domain);
       if (domain === 'Int' && inner.kind === 'Num') {
-        return { kind: 'Num', value: -inner.value };
+        return { kind: 'Num', value: -inner.value, dom: 'Int' };
       }
       return { kind: 'Neg', expr: inner };
     }
@@ -666,30 +821,31 @@ export function evalDefEq(expr, varTypes = null, domainHint = null) {
       const subDomain = isRel ? inferNumericDomain(expr, varTypes) : domain;
       const l = evalDefEq(expr.left, varTypes, subDomain);
       const r = evalDefEq(expr.right, varTypes, subDomain);
+      const num = (value) => (STAMPABLE_DOMAINS.has(subDomain) ? { kind: 'Num', value, dom: subDomain } : { kind: 'Num', value });
 
       if (l.kind === 'Num' && r.kind === 'Num') {
-        if (op === '+') return { kind: 'Num', value: l.value + r.value };
+        if (op === '+') return num(l.value + r.value);
         if (op === '-') {
           if (subDomain === 'Nat') {
-            return { kind: 'Num', value: l.value >= r.value ? l.value - r.value : 0n };
+            return num(l.value >= r.value ? l.value - r.value : 0n);
           }
           if (subDomain === 'Int') {
-            return { kind: 'Num', value: l.value - r.value };
+            return num(l.value - r.value);
           }
           // Do not assume Nat truncation for BitVec or unknown domains
           return { kind: 'BinOp', op, left: l, right: r };
         }
-        if (op === '*') return { kind: 'Num', value: l.value * r.value };
+        if (op === '*') return num(l.value * r.value);
         if (op === '/' && r.value !== 0n && subDomain === 'Nat') {
-          return { kind: 'Num', value: l.value / r.value };
+          return num(l.value / r.value);
         }
         if (op === '^' && r.value >= 0n && r.value <= 64n && (subDomain === 'Nat' || subDomain === 'Int')) {
-          return { kind: 'Num', value: l.value ** r.value };
+          return num(l.value ** r.value);
         }
         if (subDomain === 'Nat' && l.value >= 0n && r.value >= 0n) {
-          if (op === '&&&') return { kind: 'Num', value: l.value & r.value };
-          if (op === '^^^') return { kind: 'Num', value: l.value ^ r.value };
-          if (op === '|||') return { kind: 'Num', value: l.value | r.value };
+          if (op === '&&&') return num(l.value & r.value);
+          if (op === '^^^') return num(l.value ^ r.value);
+          if (op === '|||') return num(l.value | r.value);
         }
       }
 

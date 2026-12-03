@@ -9,6 +9,9 @@ import {
   evalDefEq,
   defEq,
   collectVars,
+  inferNumericDomain,
+  elaborateDomains,
+  elaborateTermAt,
   MAX_AST_NODES,
 } from './expr.js';
 
@@ -22,6 +25,12 @@ export function createProofState(level) {
     isTypeParam: Boolean(h.isTypeParam),
   }));
   const target = typeof level.target === 'string' ? parseExpr(level.target) : cloneExpr(level.target);
+
+  // Elaboration-time typing: stamp numerals / bound variables with their domain once,
+  // so later rewrites can never re-interpret an `Int` subtraction as truncated `Nat`.
+  const ctxTypes = buildVarTypes(hypotheses);
+  for (const h of hypotheses) elaborateDomains(h.type, ctxTypes);
+  elaborateDomains(target, ctxTypes);
 
   return {
     goals: [
@@ -382,8 +391,11 @@ function evalGroundProp(expr, varTypes = null) {
   if (expr.kind === 'BinOp' && ['=', '≠', '<', '≤', '>', '≥'].includes(expr.op)) {
     // Reject if any free variables exist — `decide` only decides closed ground terms!
     if (collectVars(expr).size > 0) return null;
-    const l = evalDefEq(expr.left, varTypes, 'Nat');
-    const r = evalDefEq(expr.right, varTypes, 'Nat');
+    // Domain comes from elaboration stamps (e.g. a goal that was `Int` stays `Int` after `rw`),
+    // falling back to Lean's `Nat` default only for genuinely untyped ground literals.
+    const groundDomain = inferNumericDomain(expr, varTypes);
+    const l = evalDefEq(expr.left, varTypes, groundDomain);
+    const r = evalDefEq(expr.right, varTypes, groundDomain);
     if (l.kind === 'Num' && r.kind === 'Num') {
       switch (expr.op) {
         case '=': return l.value === r.value;
@@ -1463,6 +1475,7 @@ export function applyTactic(prevState, rawInput) {
         errorArgs: { expr: formatExpr(witness), expected: goal.target.binderType },
       };
     }
+    elaborateTermAt(witness, goal.target.binderType);
     const nextTarget = substVar(goal.target.body, goal.target.binder, witness);
     return finish(
       [{ id: goal.id, label: goal.label, hypotheses: goal.hypotheses, target: nextTarget }],

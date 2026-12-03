@@ -349,3 +349,30 @@ test('5-language translations have 100% structural key parity', () => {
     for (const c of TACTIC_CODEX) assert.ok(TRANSLATIONS[code].codexItems[c.id]);
   }
 });
+
+test('Adversarial Soundness: Int literals keep their type after the variables are rewritten away (review findings)', () => {
+  const V = (name, type) => ({ name, type, isTypeParam: true });
+  const H = (name, type) => ({ name, type, isTypeParam: false });
+  const run = (hypotheses, target, steps) => {
+    let s = createProofState({ hypotheses, target });
+    for (const step of steps) {
+      const r = applyTactic(s, step);
+      if (!r.ok) return false;
+      s = r.state;
+    }
+    return s.completed;
+  };
+  // 3 - 5 is -2 in Int; it must never be re-read as truncated Nat (= 0) once `a` disappears.
+  assert.equal(run([V('a', 'Int'), H('h', 'a = 0')], 'a = 3 - 5', ['rw [h]']), false);
+  assert.equal(run([V('a', 'Int'), H('h', '3 - 5 = a')], 'a = 0', ['rw [← h]']), false);
+  assert.equal(run([V('a', 'Int'), H('h', 'a = 5 - 7')], 'a = 0', ['grind']), false);
+  assert.equal(run([V('a', 'Int'), H('h', 'a = 0'), H('h2', 'a ≠ 3 - 5')], 'False', ['rw [h] at h2', 'contradiction']), false);
+  // A binder `∀ x : Int` that shadows a context `x : Nat` keeps its own type.
+  const shadow = [V('x', 'Nat'), H('h', '∀ x : Int, x + (2 - 3) < x')];
+  assert.equal(run(shadow, '∀ x : Int, x + (0 - 0) < x', ['exact h']), false);
+  assert.equal(run(shadow, '∀ x : Int, x + (0 - 0) < x', ['assumption']), false);
+  // ...while the genuinely true versions still go through.
+  assert.equal(run([V('a', 'Int'), H('h', 'a = 3 - 5')], 'a = 0 - 2', ['rw [h]']), true);
+  assert.equal(run([V('a', 'Nat'), H('h', 'a = 0')], 'a = 3 - 5', ['rw [h]']), true); // Nat: 3 - 5 = 0
+  assert.equal(run([V('x', 'Nat'), H('h', '∀ x : Int, x + (2 - 3) < x')], '∀ x : Int, x + (2 - 3) < x', ['exact h']), true);
+});
