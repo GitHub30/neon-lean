@@ -71,7 +71,7 @@ function neonLeanProductionPlugin() {
           const full = path.join(dir, entry.name);
           const relPath = rel ? `${rel}/${entry.name}` : entry.name;
           if (entry.isDirectory()) {
-            if (entry.name === '.well-known') continue;
+            if (entry.name === '.well-known' || entry.name === 'article') continue;
             walk(full, relPath);
           } else if (!excludeNames.has(entry.name) && !entry.name.endsWith('.map')) {
             files.push(`./${relPath}`);

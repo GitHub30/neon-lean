@@ -563,6 +563,8 @@ button {
   border-radius: var(--radius-pill);
   background: var(--accent-soft);
   color: var(--accent-text);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .panel-badge.done {
