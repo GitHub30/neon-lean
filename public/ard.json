@@ -1,0 +1,42 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:github30.github.io:neon-lean:agent-card",
+      "displayName": "NEON LEAN — Interactive Lean 4 Proof Arcade & Tactic Studio",
+      "type": "application/agent-card+json",
+      "url": "https://github30.github.io/neon-lean/agent-card.json",
+      "description": "Free fullscreen Progressive Web App (PWA) game teaching Lean 4 theorem proving and formal verification via a live symbolic InfoView, 24 stages across 6 worlds, Speed Proof Arcade, and a 15-tactic Codex in 5 languages.",
+      "representativeQueries": [
+        "How can I learn Lean 4 theorem proving interactively through a game?",
+        "Practice Lean 4 tactics like rfl, intro, rw, induction, omega, grind, and bv_decide online",
+        "Interactive Lean 4 InfoView puzzle game in Japanese, English, Chinese, Korean, and Vietnamese"
+      ],
+      "capabilities": [
+        "InteractiveLean4ProofKernel",
+        "Campaign24Levels",
+        "SpeedProofArcade",
+        "TacticCodexSearch",
+        "LeanCodeExport",
+        "OfflineFullscreenPWA"
+      ],
+      "tags": ["lean4", "theorem-proving", "formal-verification", "education", "pwa", "game"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-03T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:github30.github.io:neon-lean:llms-txt",
+      "displayName": "NEON LEAN LLMs Documentation Index",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://github30.github.io/neon-lean/llms.txt",
+      "description": "Structured Markdown overview and curriculum index of NEON LEAN for AI assistants, answer engines, and LLM crawlers.",
+      "representativeQueries": [
+        "Summary of NEON LEAN Lean 4 curriculum and tactics",
+        "What Lean 4 theorems are included in NEON LEAN?"
+      ],
+      "capabilities": ["CurriculumSummary", "TacticReference"],
+      "tags": ["llms-txt", "lean4", "documentation"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-03T00:00:00Z"
+    }
+  ]
+}

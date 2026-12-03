@@ -1,0 +1,30 @@
+# NEON LEAN — Interactive Lean 4 Theorem Proving Game
+
+> NEON LEAN is a free, open-source fullscreen Progressive Web App (PWA) for learning the Lean 4 programming language and proof assistant (https://lean-lang.org/) through a real symbolic tactic engine, live Lean InfoView, 24 progressive campaign stages, a 60-second Speed Proof Arcade, and a searchable 15-tactic Codex.
+
+- Live App: https://github30.github.io/neon-lean/
+- Full AI/LLM Reference: https://github30.github.io/neon-lean/llms-full.txt
+- Source Repository: https://github.com/GitHub30/neon-lean
+- Official Lean 4 Website: https://lean-lang.org/
+- Official Lean 4 Web Playground: https://live.lean-lang.org/
+
+## Supported Languages
+- Japanese (`?lang=ja`) — 日本語
+- English (`?lang=en`) — English
+- Chinese Simplified (`?lang=zh`) — 中文
+- Korean (`?lang=ko`) — 한국어
+- Vietnamese (`?lang=vi`) — Tiếng Việt
+
+## Curriculum Overview (6 Worlds · 24 Levels)
+- [World 1: Reflexivity & Foundations](https://github30.github.io/neon-lean/): `rfl`, `exact`, `assumption`, `decide`
+- [World 2: Implication Pipelines](https://github30.github.io/neon-lean/): `intro`, `apply`, Curry-Howard correspondence
+- [World 3: Logic Gates (∧, ∨, ¬)](https://github30.github.io/neon-lean/): `constructor`, `cases`, `left`, `right`, double negation
+- [World 4: Rewrite Forge](https://github30.github.io/neon-lean/): `rw [h]`, `rw [← h]`, `Nat.add_zero`, `Nat.add_comm`
+- [World 5: Induction & Natural Numbers](https://github30.github.io/neon-lean/): `induction n`, `simp`, `omega`, `exists`
+- [World 6: Modern Lean 4 Verification](https://github30.github.io/neon-lean/): `grind`, `bv_decide`, binary search bounds safety, HTTP route closure
+
+## Key Features
+- Authentic Lean 4 tactic engine (no fake multiple-choice: parses expressions, tracks hypotheses, multi-goal stack, definitional equality, polynomial ring canonicalization, linear arithmetic, and bitvector SAT checks)
+- One-click `.lean` export compatible with https://live.lean-lang.org/
+- Fullscreen PWA with offline Service Worker caching
+- Light Mode and Dark Mode with WCAG AA/AAA contrast

@@ -1,0 +1,32 @@
+{
+  "name": "NEON LEAN",
+  "description": "Interactive Lean 4 theorem proving game and tactic learning studio PWA supporting Japanese, English, Chinese, Korean, and Vietnamese.",
+  "url": "https://github30.github.io/neon-lean/",
+  "version": "1.0.0",
+  "documentationUrl": "https://github30.github.io/neon-lean/llms.txt",
+  "provider": {
+    "organization": "NEON LEAN Project",
+    "url": "https://github.com/GitHub30/neon-lean"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "skills": [
+    {
+      "id": "lean4-campaign",
+      "name": "Lean 4 Theorem Proving Campaign",
+      "description": "24 interactive theorem-proving stages across 6 worlds covering rfl, exact, decide, intro, apply, constructor, cases, left/right, rw, induction, exists, simp, omega, grind, and bv_decide."
+    },
+    {
+      "id": "lean4-speed-arcade",
+      "name": "Speed Proof Arcade",
+      "description": "60-second timed Lean 4 tactic challenge and endless practice mode with procedural proof goals."
+    },
+    {
+      "id": "lean4-codex",
+      "name": "Lean 4 Tactic Codex",
+      "description": "Searchable reference of 15 Lean 4 tactics with examples in 5 languages."
+    }
+  ]
+}

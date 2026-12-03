@@ -1,0 +1,41 @@
+# NEON LEAN — Full Technical & Educational Specification for LLMs
+
+NEON LEAN (https://github30.github.io/neon-lean/) is an interactive educational web game that teaches theorem proving and formal verification in Lean 4 (https://lean-lang.org/).
+
+## 1. What Makes NEON LEAN Authentic to Lean 4
+NEON LEAN embeds a client-side symbolic Lean 4 tactic proof kernel (`src/engine/expr.js`, `src/engine/tactics.js`) featuring:
+- Recursive-descent parser supporting both Unicode (`→`, `↔`, `∧`, `∨`, `¬`, `≤`, `≥`, `≠`, `∀`, `∃`, `←`) and ASCII (`->`, `<->`, `/\`, `\/`, `~`, `<=`, `>=`, `!=`, `forall`, `exists`, `<-`).
+- Exact `BigInt` arithmetic & bitwise evaluation and capture-avoiding substitution (`substVar`).
+- Authentic Lean 4 definitional reduction (`n + 0` reduces definitionally to `n` on `Nat`, while `0 + n` requires induction or `Nat.zero_add`).
+- Multi-goal tactic state InfoView showing hypotheses (`Context`) and turnstile goal (`⊢ Target`), celebrating completion with Lean 4's signature `All goals completed! 🐙`.
+- Exact solvers for modern Lean 4 tactics:
+  - `omega`: exact BigInt difference-constraint linear arithmetic solver over typed `Nat`/`Int` + binary search midpoint theorem (`lo < hi → lo + (hi - lo) / 2 < hi`).
+  - `grind`: multivariate polynomial ring canonicalizer on `Int` + congruence closure + propositional truth-table entailment.
+  - `bv_decide`: coordinate-wise bitvector SAT verification for `BitVec` identities.
+- Standalone Lean 4 Playground exporter (`buildLeanExport`) automatically emitting `import Std.Tactic.BVDecide` and named Lean 4 `cases ... with` / `induction ... with` binders.
+
+## 2. All 24 Campaign Theorems
+1. `w1-1`: `theorem two_add_two : 2 + 2 = 4 := by rfl`
+2. `w1-2`: `theorem direct_proof (P : Prop) (hp : P) : P := by exact hp`
+3. `w1-3`: `theorem bool_gate : (true && !false) = true := by decide`
+4. `w1-4`: `theorem power_check : 2 ^ 10 = 1024 := by rfl`
+5. `w2-1`: `theorem id_prop (P : Prop) : P → P := by intro hp; exact hp`
+6. `w2-2`: `theorem const_prop (P Q : Prop) : P → Q → P := by intro hp hq; exact hp`
+7. `w2-3`: `theorem modus_ponens (P Q : Prop) (hp : P) (f : P → Q) : Q := by apply f; exact hp`
+8. `w2-4`: `theorem compose_proof (P Q R : Prop) : (P → Q) → (Q → R) → P → R := by intro f g hp; apply g; apply f; exact hp`
+9. `w3-1`: `theorem and_intro (P Q : Prop) (hp : P) (hq : Q) : P ∧ Q := by constructor; exact hp; exact hq`
+10. `w3-2`: `theorem and_comm_proof (P Q : Prop) (h : P ∧ Q) : Q ∧ P := by cases h with | intro h_1 h_2 => constructor; exact h_2; exact h_1`
+11. `w3-3`: `theorem or_comm_proof (P Q : Prop) (h : P ∨ Q) : Q ∨ P := by cases h with | inl h => right; exact h | inr h => left; exact h`
+12. `w3-4`: `theorem double_neg (P : Prop) : P → ¬¬P := by intro hp hnp; apply hnp; exact hp`
+13. `w4-1`: `theorem eq_trans_step (a b c : Nat) (h1 : a = b) (h2 : b = c) : a = c := by rw [h1]; exact h2`
+14. `w4-2`: `theorem eq_symm_forge (a b : Nat) (h : a = b) : b = a := by rw [← h]`
+15. `w4-3`: `theorem add_zero_swap (a b : Nat) (h : a = b) : a + 0 = b := by rw [Nat.add_zero]; exact h`
+16. `w4-4`: `theorem add_comm_chain (a b c : Nat) (h : b + a = c) : a + b = c := by rw [Nat.add_comm]; exact h`
+17. `w5-1`: `theorem zero_add_proof (n : Nat) : 0 + n = n := by induction n with | zero => rfl | succ n ih => rw [Nat.add_succ, ih]`
+18. `w5-2`: `theorem succ_gt (n : Nat) : n < n + 1 := by omega`
+19. `w5-3`: `theorem linear_bound (a b : Nat) (h1 : a ≤ b) (h2 : b < 10) : a < 10 := by omega`
+20. `w5-4`: `theorem exists_succ (n : Nat) : ∃ m : Nat, n < m := by exists n + 1; omega`
+21. `w6-1`: `theorem binomial_sq (a b : Int) : (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2 := by grind`
+22. `w6-2`: `import Std.Tactic.BVDecide` / `theorem bitvec_xor_self (x : BitVec 64) : (x ^^^ x) = 0 := by bv_decide`
+23. `w6-3`: `theorem bsearch_mid_bound (lo hi : Nat) (h : lo < hi) : lo + (hi - lo) / 2 < hi := by omega`
+24. `w6-4`: `theorem route_closed (p : String) (h : p = "/" ∨ p = "/health") : p = "/health" ∨ p = "/" := by grind`

@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+# Explicitly welcome AI search & research crawlers (AIO / GEO / LLMO)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://github30.github.io/neon-lean/sitemap.xml

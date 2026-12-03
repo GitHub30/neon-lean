@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.lighthouseci/
+lighthouse-*.json
+lighthouse-*.html
+.DS_Store
+*.log

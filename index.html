@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ja" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>NEON LEAN — Lean 4 定理証明ゲーム＆タクティク学習スタジオ</title>
+    <meta
+      name="description"
+      content="証明支援系・プログラミング言語 Lean 4 をインタラクティブな InfoView と24のパズル、タイムアタックで楽しく学べるフルスクリーンPWAゲーム。日本語・英語・中国語・韓国語・ベトナム語対応。"
+    />
+    <meta
+      name="keywords"
+      content="Lean 4, Lean programming language, 定理証明, theorem proving game, Lean tactics, rfl, intro, rw, induction, exists, omega, grind, bv_decide, Mathlib, formal verification, PWA"
+    />
+    <meta name="author" content="NEON LEAN Project" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#121a23" />
+
+    <!-- Canonical & Multilingual Hreflang (SEO / GEO) -->
+    <link rel="canonical" href="https://github30.github.io/neon-lean/" />
+    <link rel="alternate" hreflang="ja" href="https://github30.github.io/neon-lean/" />
+    <link rel="alternate" hreflang="en" href="https://github30.github.io/neon-lean/?lang=en" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://github30.github.io/neon-lean/?lang=zh" />
+    <link rel="alternate" hreflang="ko" href="https://github30.github.io/neon-lean/?lang=ko" />
+    <link rel="alternate" hreflang="vi" href="https://github30.github.io/neon-lean/?lang=vi" />
+    <link rel="alternate" hreflang="x-default" href="https://github30.github.io/neon-lean/" />
+
+    <!-- LLMO / AI Discovery & Agentic Resource Discovery (ARD) -->
+    <link rel="alternate" type="text/markdown" title="LLMs.txt — AI Overview" href="./llms.txt" />
+    <link rel="ard" href="./ard.json" />
+
+    <!-- Fullscreen PWA & Icons -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="NEON LEAN" />
+
+    <!-- Open Graph Protocol (OGP) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NEON LEAN" />
+    <meta property="og:url" content="https://github30.github.io/neon-lean/" />
+    <meta property="og:title" content="NEON LEAN — Lean 4 定理証明ゲーム＆タクティク学習スタジオ" />
+    <meta
+      property="og:description"
+      content="リアルタイム Lean InfoView、全6ワールド24ステージ、60秒スピード証明で Lean 4 を楽しく習得できる無料フルスクリーンPWAゲーム。"
+    />
+    <meta property="og:image" content="https://github30.github.io/neon-lean/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NEON LEAN — Interactive Lean 4 Theorem Proving Game and Tactic InfoView" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:locale:alternate" content="ko_KR" />
+    <meta property="og:locale:alternate" content="vi_VN" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="NEON LEAN — Lean 4 定理証明ゲーム＆タクティク学習スタジオ" />
+    <meta
+      name="twitter:description"
+      content="リアルタイム Lean InfoView と24のパズル、スピード証明で Lean 4 を楽しく学べる無料フルスクリーンPWAゲーム。"
+    />
+    <meta name="twitter:image" content="https://github30.github.io/neon-lean/og-image.png" />
+    <meta name="twitter:image:alt" content="NEON LEAN — Interactive Lean 4 Theorem Proving Game" />
+
+    <!-- Structured Data (SEO / AIO / AEO / GEO / LLMO) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": ["WebApplication", "VideoGame"],
+            "@id": "https://github30.github.io/neon-lean/#app",
+            "name": "NEON LEAN",
+            "alternateName": ["NEON LEAN — Lean 4 Proof Arcade", "ネオンリーン"],
+            "url": "https://github30.github.io/neon-lean/",
+            "image": "https://github30.github.io/neon-lean/og-image.png",
+            "description": "An interactive fullscreen Progressive Web App (PWA) game for learning the Lean 4 programming language and proof assistant through a live symbolic InfoView, 24 handcrafted theorem-proving stages across 6 worlds, a 60-second Speed Proof Arcade, and a 15-tactic Codex in Japanese, English, Chinese, Korean, and Vietnamese.",
+            "applicationCategory": "EducationalApplication",
+            "genre": ["Educational", "Logic Puzzle", "Programming Game"],
+            "operatingSystem": "Any (Web / Fullscreen PWA)",
+            "browserRequirements": "Requires modern browser with ES Modules support",
+            "inLanguage": ["ja", "en", "zh-Hans", "ko", "vi"],
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "about": {
+              "@type": "SoftwareApplication",
+              "name": "Lean 4",
+              "url": "https://lean-lang.org/",
+              "applicationCategory": "DeveloperApplication"
+            },
+            "featureList": [
+              "Symbolic Lean 4 tactic proof kernel with live InfoView",
+              "24 handcrafted campaign levels across 6 worlds",
+              "60-second Speed Proof Arcade and Endless Zen mode",
+              "Searchable 15-tactic Lean 4 Codex",
+              "Export standalone Lean 4 (.lean) code for live.lean-lang.org",
+              "Fullscreen offline-capable Progressive Web App (PWA)",
+              "Accessible Light and Dark themes",
+              "5 languages: Japanese, English, Chinese, Korean, Vietnamese"
+            ]
+          },
+          {
+            "@type": "Course",
+            "@id": "https://github30.github.io/neon-lean/#curriculum",
+            "name": "NEON LEAN: Interactive Lean 4 Theorem Proving Curriculum",
+            "description": "6-world progressive interactive curriculum teaching Lean 4 reflexivity, Curry-Howard implications, propositional logic gates, equational rewriting, Peano induction, linear arithmetic (omega), and modern Lean 4 automation (grind, bv_decide).",
+            "provider": {
+              "@type": "Organization",
+              "name": "NEON LEAN",
+              "url": "https://github30.github.io/neon-lean/"
+            },
+            "educationalLevel": "Beginner to Intermediate",
+            "inLanguage": ["ja", "en", "zh-Hans", "ko", "vi"],
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "category": "Free",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "hasCourseInstance": {
+              "@type": "CourseInstance",
+              "courseMode": "online",
+              "courseWorkload": "PT2H"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://github30.github.io/neon-lean/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Lean 4 とは何ですか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Lean 4（lean-lang.org）は、ネイティブコードにコンパイルできる実用的な関数型プログラミング言語であると同時に、数学の定理やソフトウェアの正しさを小さな信頼カーネルで機械検証できる定理証明支援系です。Mathlib、AWS Cedar、AI 数学推論（AlphaProof 等）で広く使われています。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "NEON LEAN ではどのようなタクティクを学べますか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "全6ワールド24ステージを通じて、rfl、exact、decide、intro、apply、constructor、cases、left/right、rw（逆向き ← 含む）、induction、exists、simp、omega、さらに Lean 4 最新の自動化タクティク grind やビットベクトル検証 bv_decide まで段階的に体験できます。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "オフラインやフルスクリーンでも遊べますか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "はい。NEON LEAN はフルスクリーン PWA に対応しており、Service Worker によるキャッシュを備えているため、ホーム画面やデスクトップにインストールすればオフライン環境でも高速にプレイできます。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "ゲームで作った証明コードは本物の Lean 4 で動きますか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "はい。すべてのステージは本物の Lean 4 構文に基づいており、証明完了後に「.lean をコピー」ボタンから公式 Lean 4 Playground（live.lean-lang.org）へそのまま貼り付けて検証できます。"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "DefinedTermSet",
+            "@id": "https://github30.github.io/neon-lean/#tactics",
+            "name": "Core Lean 4 Tactics Glossary",
+            "hasDefinedTerm": [
+              { "@type": "DefinedTerm", "name": "rfl", "description": "Proves an equality a = b by definitional reflexivity in Lean 4." },
+              { "@type": "DefinedTerm", "name": "intro", "description": "Introduces hypotheses from implications (→), negations (¬), or universal quantifiers (∀)." },
+              { "@type": "DefinedTerm", "name": "rw", "description": "Rewrites subexpressions in the goal using equalities or standard lemmas such as Nat.add_comm." },
+              { "@type": "DefinedTerm", "name": "induction", "description": "Splits a natural number proof into base case (zero) and inductive step (succ with ih)." },
+              { "@type": "DefinedTerm", "name": "exists", "description": "Provides a concrete witness term for an existential goal (∃ x, P x) in core Lean 4." },
+              { "@type": "DefinedTerm", "name": "omega", "description": "Decision procedure for linear arithmetic over Nat and Int in Lean 4." },
+              { "@type": "DefinedTerm", "name": "grind", "description": "Modern Lean 4 SMT-style automation tactic combining congruence closure, algebra, and logic." },
+              { "@type": "DefinedTerm", "name": "bv_decide", "description": "SAT-backed decision tactic for BitVec equations in Lean 4." }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- No-flash Theme Boot Script -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('neon-lean-theme');
+          var theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+              ? 'light'
+              : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', theme === 'light' ? '#ffffff' : '#121a23');
+          var sb = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+          if (sb) sb.setAttribute('content', theme === 'light' ? 'default' : 'black-translucent');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a id="skip-link" class="skip-link" href="#main-content">メインコンテンツへスキップ</a>
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+    <div id="a11y-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <header class="app-header">
+      <div class="header-inner">
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 4v16" />
+              <path d="M5 12h14" />
+              <path d="M14 6l5 6-5 6" />
+            </svg>
+          </span>
+          <div class="brand-text">
+            <h1 class="brand-title" id="brand-title">NEON LEAN</h1>
+            <span class="brand-sub" id="brand-sub">Lean 4 定理証明パズル</span>
+          </div>
+        </a>
+
+        <nav id="mode-tabs" class="mode-tabs" role="tablist" aria-label="ゲームモード">
+          <button type="button" class="mode-tab" id="tab-campaign" role="tab" tabindex="0" aria-selected="true" aria-controls="view-campaign">
+            キャンペーン
+          </button>
+          <button type="button" class="mode-tab" id="tab-arcade" role="tab" tabindex="-1" aria-selected="false" aria-controls="view-arcade">
+            スピード証明
+          </button>
+          <button type="button" class="mode-tab" id="tab-codex" role="tab" tabindex="-1" aria-selected="false" aria-controls="view-codex">
+            タクティク図鑑
+          </button>
+        </nav>
+
+        <div class="header-controls">
+          <div class="lang-dropdown">
+            <button
+              type="button"
+              id="lang-trigger"
+              class="lang-trigger"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="lang-menu"
+              aria-label="言語を選択: 日本語"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M2 12h20" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+              <span id="lang-current-label">日本語</span>
+              <svg class="lang-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <ul id="lang-menu" class="lang-menu" role="listbox" aria-label="言語を選択" hidden></ul>
+          </div>
+
+          <button type="button" id="sound-toggle" class="icon-btn" aria-label="効果音" aria-pressed="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          </button>
+          <button type="button" id="theme-toggle" class="icon-btn" aria-label="ライトモードに切替" aria-pressed="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button type="button" id="fullscreen-toggle" class="icon-btn" aria-label="フルスクリーン表示" aria-pressed="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          </button>
+          <button type="button" id="install-pwa-btn" class="icon-btn accent-cta" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span id="install-pwa-text">アプリをインストール</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <noscript>
+      <div class="noscript-banner">
+        NEON LEAN のインタラクティブな定理証明ゲームをプレイするには JavaScript を有効にしてください。 / Enable JavaScript to play NEON LEAN.
+      </div>
+    </noscript>
+
+    <main id="main-content" class="app-main">
+      <div id="view-campaign" class="view-panel" role="tabpanel" aria-labelledby="tab-campaign">
+        <div class="stage-bar">
+          <div class="stage-meta">
+            <div class="stage-kicker"><span>WORLD 1 · LEVEL 1</span></div>
+            <h2 class="stage-heading">NEON LEAN — Lean 4</h2>
+            <p class="stage-desc"><code>theorem two_add_two : 2 + 2 = 4 := by rfl</code></p>
+          </div>
+        </div>
+      </div>
+      <div id="view-arcade" class="view-panel" role="tabpanel" aria-labelledby="tab-arcade" hidden></div>
+      <div id="view-codex" class="view-panel" role="tabpanel" aria-labelledby="tab-codex" hidden></div>
+    </main>
+
+    <!-- Semantic Educational Summary & FAQ (matches JSON-LD FAQPage 1:1) -->
+    <section id="about-section" class="about-section" aria-label="Lean 4 と FAQ">
+      <h2 class="about-heading">Lean 4 と NEON LEAN について（FAQ・学習ガイド）</h2>
+      <p class="about-lead">
+        NEON LEAN は、オープンソースの関数型プログラミング言語兼定理証明支援系 Lean 4 のタクティク証明と InfoView の読み方をゲーム感覚で習得できる無料 Web アプリ（フルスクリーン PWA）です。
+      </p>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Lean 4 とは何ですか？</summary>
+          <p class="faq-answer">
+            Lean 4（lean-lang.org）は、ネイティブコードにコンパイルできる実用的な関数型プログラミング言語であると同時に、数学の定理やソフトウェアの正しさを小さな信頼カーネルで機械検証できる定理証明支援系です。Mathlib、AWS Cedar、AI 数学推論（AlphaProof 等）で広く使われています。
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>NEON LEAN ではどのようなタクティクを学べますか？</summary>
+          <p class="faq-answer">
+            全6ワールド24ステージを通じて、rfl、exact、decide、intro、apply、constructor、cases、left/right、rw（逆向き ← 含む）、induction、exists、simp、omega、さらに Lean 4 最新の自動化タクティク grind やビットベクトル検証 bv_decide まで段階的に体験できます。
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>オフラインやフルスクリーンでも遊べますか？</summary>
+          <p class="faq-answer">
+            はい。NEON LEAN はフルスクリーン PWA に対応しており、Service Worker によるキャッシュを備えているため、ホーム画面やデスクトップにインストールすればオフライン環境でも高速にプレイできます。
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>ゲームで作った証明コードは本物の Lean 4 で動きますか？</summary>
+          <p class="faq-answer">
+            はい。すべてのステージは本物の Lean 4 構文に基づいており、証明完了後に「.lean をコピー」ボタンから公式 Lean 4 Playground（live.lean-lang.org）へそのまま貼り付けて検証できます。
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span id="footer-note">Lean 4 学習ゲーム · オープンソース教育プロジェクト</span>
+      <div class="footer-links">
+        <a href="https://lean-lang.org/" target="_blank" rel="noopener noreferrer">lean-lang.org</a>
+        <a href="https://live.lean-lang.org/" target="_blank" rel="noopener noreferrer">Lean 4 Playground</a>
+        <a id="footer-llms-link" href="./llms.txt">AI / LLM 向けドキュメント (llms.txt)</a>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
