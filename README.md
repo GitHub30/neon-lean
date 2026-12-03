@@ -6,7 +6,7 @@ An interactive, fullscreen Progressive Web App (PWA) game for learning the [Lean
 
 ## Features
 
-- **Real Symbolic Lean 4 Tactic Kernel**: Parses Unicode & ASCII Lean 4 expressions, maintains multi-goal InfoView states, respects Lean 4 definitional reduction (`n + 0 ≡ n` vs `0 + n ≢ n`), and implements 18 tactics (`rfl`, `exact`, `assumption`, `intro`, `apply`, `constructor`, `left`, `right`, `cases`/`rcases`, `exfalso`, `contradiction`, `rw`, `induction`, `use`, `simp`, `decide`, `omega`, `grind`, `bv_decide`).
+- **Real Symbolic Lean 4 Tactic Kernel**: Parses Unicode & ASCII Lean 4 expressions, maintains multi-goal InfoView states, respects Lean 4 definitional reduction (`n + 0 ≡ n` vs `0 + n ≢ n`), and implements 18 tactics (`rfl`, `exact`, `assumption`, `intro`, `apply`, `constructor`, `left`, `right`, `cases`/`rcases`, `exfalso`, `contradiction`, `rw`, `induction`, `exists`/`use`, `simp`, `decide`, `omega`, `grind`, `bv_decide`).
 - **6 Worlds · 24 Campaign Stages**: Progress from `2 + 2 = 4` (`rfl`) through Curry-Howard implications, propositional logic gates, equational rewriting, Peano induction, linear arithmetic (`omega`), and modern Lean 4 verification (`grind`, `bv_decide`, binary search bounds safety, HTTP route closure).
 - **Speed Proof Arcade**: 60-second timed proof blitz with combo multipliers (`+3s` per clear, S/A/B/C ranking) and Endless Zen mode.
 - **Tactic Codex & `.lean` Export**: Searchable 15-tactic reference and one-click `.lean` code export ready for [Lean 4 Playground](https://live.lean-lang.org/).

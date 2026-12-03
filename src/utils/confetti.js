@@ -15,8 +15,12 @@ export function launchCelebration(canvas) {
     activeRafId = null;
   }
 
+  canvas.hidden = false;
   const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  if (!ctx) {
+    canvas.hidden = true;
+    return;
+  }
 
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const w = window.innerWidth;
@@ -51,6 +55,7 @@ export function launchCelebration(canvas) {
     ctx.clearRect(0, 0, w, h);
     if (elapsed > duration) {
       activeRafId = null;
+      canvas.hidden = true;
       return;
     }
 

@@ -4,8 +4,8 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 
 /**
- * 1) Inlines the single minified CSS bundle into dist/index.html (using function replacer
- *    to avoid `$` substitution bugs) and compacts JSON-LD for instant Mobile FCP/LCP.
+ * 1) Inlines the single minified CSS bundle (~5KB gzipped) into dist/index.html
+ *    and compacts JSON-LD / HTML whitespace for instant Mobile FCP & LCP.
  * 2) Injects a lean, deterministic precache manifest & version hash into dist/sw.js.
  */
 function neonLeanProductionPlugin() {
@@ -51,7 +51,6 @@ function neonLeanProductionPlugin() {
 
       if (!fs.existsSync(swPath)) return;
 
-      // Exclude non-runtime crawler/install-only assets from SW precache
       const excludeNames = new Set([
         'sw.js',
         'robots.txt',

@@ -172,6 +172,7 @@ let hintStage = 0;
 let feedback = null; // { kind: 'error' | 'hint' | 'info', text: string }
 let lastMorphSeq = 0;
 let campaignEpoch = 0;
+let campaignRenderGen = 0;
 let isRunningCampaignTactic = false;
 let codexQuery = '';
 let codexMounted = false;
@@ -782,32 +783,33 @@ function renderCampaign(opts = {}) {
       ? i18n.t('workbench.oneGoal')
       : i18n.t('workbench.goalsCount', { n: proofState.goals.length });
 
-  const stepCount = proofState.history.length;
-  const stepsLabel =
-    stepCount === 1
-      ? i18n.t('workbench.stepSingular', { n: 1 })
-      : i18n.t('workbench.stepsUsed', { n: stepCount });
+  const buildAsideHtml = () => {
+    const stepCount = proofState.history.length;
+    const stepsLabel =
+      stepCount === 1
+        ? i18n.t('workbench.stepSingular', { n: 1 })
+        : i18n.t('workbench.stepsUsed', { n: stepCount });
 
-  const scriptLines = [
-    `<div class="script-line"><span class="line-num">1</span><span>${highlightLeanHeader(level.leanHeader)}</span></div>`,
-    ...proofState.history.map(
-      (step, idx) =>
-        `<div class="script-line"><span class="line-num">${idx + 2}</span><span>  <span class="tok-kw">${escapeHtml(
-          step.scriptLine
-        )}</span></span></div>`
-    ),
-    ...(proofState.completed
-      ? [
-          `<div class="script-line"><span class="line-num">${proofState.history.length + 2}</span><span class="tok-type">  -- ${escapeHtml(
-            i18n.t('workbench.allGoalsDone')
-          )}</span></div>`,
-        ]
-      : []),
-  ].join('');
+    const scriptLines = [
+      `<div class="script-line"><span class="line-num">1</span><span>${highlightLeanHeader(level.leanHeader)}</span></div>`,
+      ...proofState.history.map(
+        (step, idx) =>
+          `<div class="script-line"><span class="line-num">${idx + 2}</span><span>  <span class="tok-kw">${escapeHtml(
+            step.scriptLine
+          )}</span></span></div>`
+      ),
+      ...(proofState.completed
+        ? [
+            `<div class="script-line"><span class="line-num">${proofState.history.length + 2}</span><span class="tok-type">  -- ${escapeHtml(
+              i18n.t('workbench.allGoalsDone')
+            )}</span></div>`,
+          ]
+        : []),
+    ].join('');
 
-  const mapWorld = WORLDS.find((w) => w.id === selectedMapWorldId) || world;
-  const mapLevels = LEVELS.filter((l) => l.worldId === mapWorld.id);
-  const worldMapHtml = `
+    const mapWorld = WORLDS.find((w) => w.id === selectedMapWorldId) || world;
+    const mapLevels = LEVELS.filter((l) => l.worldId === mapWorld.id);
+    const worldMapHtml = `
     <div class="world-tabs-row" role="group" aria-label="${escapeHtml(i18n.t('nav.levelsDrawer'))}">
       ${WORLDS.map(
         (w) => `
@@ -824,8 +826,8 @@ function renderCampaign(opts = {}) {
     </div>
     <div class="world-active-info">
       <div class="world-active-title">${escapeHtml(mapWorld.icon)} ${escapeHtml(
-        i18n.t('codex.worldTag', { w: mapWorld.num })
-      )} · ${escapeHtml(i18n.t(`worlds.${mapWorld.id}.title`))}</div>
+      i18n.t('codex.worldTag', { w: mapWorld.num })
+    )} · ${escapeHtml(i18n.t(`worlds.${mapWorld.id}.title`))}</div>
       <div class="world-active-desc">${escapeHtml(i18n.t(`worlds.${mapWorld.id}.desc`))}</div>
     </div>
     <div class="world-levels-row">
@@ -852,6 +854,85 @@ function renderCampaign(opts = {}) {
         })
         .join('')}
     </div>`;
+
+    return `
+        <section class="panel" aria-labelledby="script-heading">
+          <div class="panel-header">
+            <h3 class="panel-title" id="script-heading">${escapeHtml(i18n.t('workbench.scriptTitle'))}</h3>
+            <span class="panel-badge">${escapeHtml(stepsLabel)} · ${escapeHtml(
+      i18n.t('workbench.parSteps', { par: level.par })
+    )}</span>
+          </div>
+          <div class="script-code" role="region" aria-label="${escapeHtml(i18n.t('workbench.scriptTitle'))}">
+            ${scriptLines}
+          </div>
+          <div class="script-toolbar">
+            <button type="button" class="btn-secondary" id="btn-undo" ${undoStack.length === 0 ? 'disabled' : ''}>
+              ${escapeHtml(i18n.t('workbench.undo'))}
+            </button>
+            <button type="button" class="btn-secondary" id="btn-reset" ${proofState.history.length === 0 ? 'disabled' : ''}>
+              ${escapeHtml(i18n.t('workbench.reset'))}
+            </button>
+            <button type="button" class="btn-secondary" id="btn-hint" ${proofState.completed ? 'disabled' : ''}>
+              ${escapeHtml(i18n.t('workbench.hint'))}
+            </button>
+            <button type="button" class="btn-secondary" id="btn-copy-lean">
+              ${escapeHtml(i18n.t('workbench.copyLean'))}
+            </button>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="world-map-heading">
+          <div class="panel-header">
+            <h3 class="panel-title" id="world-map-heading">${escapeHtml(i18n.t('nav.levelsDrawer'))}</h3>
+            <span class="panel-badge">${totalSolved}/${LEVELS.length}</span>
+          </div>
+          <div class="world-nav-body">
+            ${worldMapHtml}
+          </div>
+        </section>`;
+  };
+
+  const buildControlsHtml = () => `
+          <span class="section-micro-label">${escapeHtml(i18n.t('workbench.deckTitle'))}</span>
+          <div class="tactic-deck">
+            ${level.deck
+              .map(
+                (tactic, idx) => `
+                <button
+                  type="button"
+                  class="tactic-card"
+                  data-campaign-tactic="${escapeHtml(tactic)}"
+                  ${proofState.completed ? 'disabled' : ''}
+                >
+                  <span class="tactic-key" aria-hidden="true">${idx + 1}</span>
+                  <span>${escapeHtml(tactic)}</span>
+                </button>`
+              )
+              .join('')}
+          </div>
+
+          <form class="terminal-form" id="campaign-terminal-form" autocomplete="off">
+            <label class="sr-only" for="campaign-tactic-input">${escapeHtml(i18n.t('workbench.terminalPlaceholder'))}</label>
+            <div class="terminal-input-wrap">
+              <span class="terminal-prompt" aria-hidden="true">›</span>
+              <input
+                type="text"
+                id="campaign-tactic-input"
+                class="terminal-input"
+                value="${escapeHtml(opts.preserveInputValue || '')}"
+                placeholder="${escapeHtml(i18n.t('workbench.terminalPlaceholder'))}"
+                spellcheck="false"
+                autocapitalize="off"
+                ${proofState.completed ? 'disabled' : ''}
+              />
+            </div>
+            <button type="submit" class="btn-primary" ${proofState.completed ? 'disabled' : ''}>
+              ${escapeHtml(i18n.t('workbench.runTactic'))}
+            </button>
+          </form>`;
+
+  const renderGen = ++campaignRenderGen;
 
   els.viewCampaign.innerHTML = `
     <div class="stage-bar">
@@ -893,86 +974,26 @@ function renderCampaign(opts = {}) {
           </div>
         </div>
 
-        <div class="controls-section">
-          <span class="section-micro-label">${escapeHtml(i18n.t('workbench.deckTitle'))}</span>
-          <div class="tactic-deck">
-            ${level.deck
-              .map(
-                (tactic, idx) => `
-                <button
-                  type="button"
-                  class="tactic-card"
-                  data-campaign-tactic="${escapeHtml(tactic)}"
-                  ${proofState.completed ? 'disabled' : ''}
-                >
-                  <span class="tactic-key" aria-hidden="true">${idx + 1}</span>
-                  <span>${escapeHtml(tactic)}</span>
-                </button>`
-              )
-              .join('')}
-          </div>
-
-          <form class="terminal-form" id="campaign-terminal-form" autocomplete="off">
-            <label class="sr-only" for="campaign-tactic-input">${escapeHtml(i18n.t('workbench.terminalPlaceholder'))}</label>
-            <div class="terminal-input-wrap">
-              <span class="terminal-prompt" aria-hidden="true">›</span>
-              <input
-                type="text"
-                id="campaign-tactic-input"
-                class="terminal-input"
-                value="${escapeHtml(opts.preserveInputValue || '')}"
-                placeholder="${escapeHtml(i18n.t('workbench.terminalPlaceholder'))}"
-                spellcheck="false"
-                autocapitalize="off"
-                ${proofState.completed ? 'disabled' : ''}
-              />
-            </div>
-            <button type="submit" class="btn-primary" ${proofState.completed ? 'disabled' : ''}>
-              ${escapeHtml(i18n.t('workbench.runTactic'))}
-            </button>
-          </form>
+        <div class="controls-section" id="campaign-controls">
+          ${buildControlsHtml()}
         </div>
       </section>
 
-      <aside class="right-stack">
-        <section class="panel" aria-labelledby="script-heading">
-          <div class="panel-header">
-            <h3 class="panel-title" id="script-heading">${escapeHtml(i18n.t('workbench.scriptTitle'))}</h3>
-            <span class="panel-badge">${escapeHtml(stepsLabel)} · ${escapeHtml(
-    i18n.t('workbench.parSteps', { par: level.par })
-  )}</span>
-          </div>
-          <div class="script-code" role="region" aria-label="${escapeHtml(i18n.t('workbench.scriptTitle'))}">
-            ${scriptLines}
-          </div>
-          <div class="script-toolbar">
-            <button type="button" class="btn-secondary" id="btn-undo" ${undoStack.length === 0 ? 'disabled' : ''}>
-              ${escapeHtml(i18n.t('workbench.undo'))}
-            </button>
-            <button type="button" class="btn-secondary" id="btn-reset" ${proofState.history.length === 0 ? 'disabled' : ''}>
-              ${escapeHtml(i18n.t('workbench.reset'))}
-            </button>
-            <button type="button" class="btn-secondary" id="btn-hint" ${proofState.completed ? 'disabled' : ''}>
-              ${escapeHtml(i18n.t('workbench.hint'))}
-            </button>
-            <button type="button" class="btn-secondary" id="btn-copy-lean">
-              ${escapeHtml(i18n.t('workbench.copyLean'))}
-            </button>
-          </div>
-        </section>
-
-        <section class="panel" aria-labelledby="world-map-heading">
-          <div class="panel-header">
-            <h3 class="panel-title" id="world-map-heading">${escapeHtml(i18n.t('nav.levelsDrawer'))}</h3>
-            <span class="panel-badge">${totalSolved}/${LEVELS.length}</span>
-          </div>
-          <div class="world-nav-body">
-            ${worldMapHtml}
-          </div>
-        </section>
+      <aside class="right-stack" id="campaign-aside">
+        ${opts.deferAside ? '' : buildAsideHtml()}
       </aside>
     </div>
   `;
+
+  if (opts.deferAside) {
+    window.setTimeout(() => {
+      if (renderGen !== campaignRenderGen) return;
+      const asideEl = document.getElementById('campaign-aside');
+      if (asideEl && asideEl.childElementCount === 0) {
+        asideEl.innerHTML = buildAsideHtml();
+      }
+    }, 0);
+  }
 
   // Restore focus cleanly after DOM update
   if (opts.focusVictoryBtn) {
@@ -1543,14 +1564,23 @@ function registerServiceWorker() {
 
 async function bootstrap() {
   registerServiceWorker();
-  applyTheme(currentTheme, false);
   wireDelegatedViews();
   wireGlobalControls();
 
+  // Warm the Lean 4 solver kernel on first user intent (pointerdown / keydown)
+  const warmEngine = () => loadEngine().catch(() => {});
+  window.addEventListener('pointerdown', warmEngine, { once: true, passive: true });
+  window.addEventListener('keydown', warmEngine, { once: true, passive: true });
+
+  // Yield past module evaluation / load so zero layout is forced inside evaluateModule
+  await new Promise((r) => window.setTimeout(r, 0));
   await i18n.ensureLoaded(i18n.lang);
+  applyTheme(currentTheme, false);
   i18n.applyDocumentMeta();
   renderHeader();
-  renderCampaign();
+  if (activeMode === 'campaign') {
+    renderCampaign({ deferAside: true });
+  }
 
   if (aboutRenderedLang !== i18n.lang) {
     if ('IntersectionObserver' in window) {
@@ -1568,11 +1598,6 @@ async function bootstrap() {
       renderAboutAndFooter();
     }
   }
-
-  // Warm the Lean 4 solver kernel on first user intent (pointerdown / keydown) so click is instant with zero boot TBT
-  const warmEngine = () => loadEngine().catch(() => {});
-  window.addEventListener('pointerdown', warmEngine, { once: true, passive: true });
-  window.addEventListener('keydown', warmEngine, { once: true, passive: true });
 }
 
 bootstrap();
