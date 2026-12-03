@@ -1,5 +1,5 @@
 import './styles/main.css';
-import { WORLDS, LEVELS, TACTIC_CODEX, buildLeanExport } from './data/levels.js';
+import { WORLDS, LEVELS, buildLeanExport } from './data/levels.js';
 import { createI18n } from './i18n/index.js';
 import {
   loadProgress,
@@ -16,7 +16,20 @@ let _engineBundle = null;
 let _arcadeMod = null;
 let _confettiMod = null;
 let _audioMod = null;
+let _codexData = null;
 let soundOn = loadSoundPref();
+
+function loadCodexData() {
+  if (!_codexData) {
+    _codexData = import('./data/codex.js')
+      .then((m) => m.TACTIC_CODEX)
+      .catch((err) => {
+        _codexData = null;
+        throw err;
+      });
+  }
+  return _codexData;
+}
 
 function loadEngine() {
   if (!_engineBundle) {
@@ -1116,11 +1129,17 @@ function renderArcade(opts = {}) {
   }
 }
 
-function renderCodexGridOnly() {
+async function renderCodexGridOnly() {
   const grid = document.getElementById('codex-grid');
   if (!grid) return;
+  let items;
+  try {
+    items = await loadCodexData();
+  } catch {
+    return;
+  }
   const q = codexQuery.trim().toLowerCase();
-  const filtered = TACTIC_CODEX.filter((item) => {
+  const filtered = items.filter((item) => {
     if (!q) return true;
     const desc = i18n.t(`codexItems.${item.id}`).toLowerCase();
     return item.syntax.toLowerCase().includes(q) || item.id.includes(q) || desc.includes(q);

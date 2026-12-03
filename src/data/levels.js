@@ -503,20 +503,4 @@ export function buildLeanExport(level, history = []) {
   return out.join('\n');
 }
 
-export const TACTIC_CODEX = [
-  { id: 'rfl', syntax: 'rfl', world: 1, example: 'theorem ex : 2 + 2 = 4 := by\n  rfl' },
-  { id: 'exact', syntax: 'exact <term>', world: 1, example: 'theorem ex (P : Prop) (hp : P) : P := by\n  exact hp' },
-  { id: 'decide', syntax: 'decide', world: 1, example: 'theorem ex : (true && !false) = true := by\n  decide' },
-  { id: 'intro', syntax: 'intro <x>', world: 2, example: 'theorem ex (P : Prop) : P → P := by\n  intro hp\n  exact hp' },
-  { id: 'apply', syntax: 'apply <f>', world: 2, example: 'theorem ex (P Q : Prop) (f : P → Q) (hp : P) : Q := by\n  apply f\n  exact hp' },
-  { id: 'constructor', syntax: 'constructor', world: 3, example: 'theorem ex (P Q : Prop) (hp : P) (hq : Q) : P ∧ Q := by\n  constructor\n  exact hp\n  exact hq' },
-  { id: 'cases', syntax: 'cases <h>', world: 3, example: 'theorem ex (P Q : Prop) (h : P ∧ Q) : Q ∧ P := by\n  cases h with | intro h_1 h_2 =>\n  exact ⟨h_2, h_1⟩' },
-  { id: 'left_right', syntax: 'left / right', world: 3, example: 'theorem ex (P Q : Prop) (hq : Q) : P ∨ Q := by\n  right\n  exact hq' },
-  { id: 'rw', syntax: 'rw [h] / rw [← h]', world: 4, example: 'theorem ex (a b : Nat) (h : a = b) : b = a := by\n  rw [← h]' },
-  { id: 'induction', syntax: 'induction <n>', world: 5, example: 'theorem ex (n : Nat) : 0 + n = n := by\n  induction n with\n  | zero => rfl\n  | succ n ih => rw [Nat.add_succ, ih]' },
-  { id: 'use', syntax: 'exists <witness>', world: 5, example: 'theorem ex (n : Nat) : ∃ m : Nat, n < m := by\n  exists n + 1\n  omega' },
-  { id: 'simp', syntax: 'simp [lemmas]', world: 5, example: 'simp [Nat.add_succ, ih]' },
-  { id: 'omega', syntax: 'omega', world: 5, example: 'theorem ex (lo hi : Nat) (h : lo < hi) : lo + (hi - lo) / 2 < hi := by\n  omega' },
-  { id: 'grind', syntax: 'grind', world: 6, example: 'theorem ex (a b : Int) : (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2 := by\n  grind' },
-  { id: 'bv_decide', syntax: 'bv_decide', world: 6, example: 'import Std.Tactic.BVDecide\ntheorem ex (x : BitVec 64) : (x ^^^ x) = 0 := by\n  bv_decide' },
-];
+export { TACTIC_CODEX } from './codex.js';

@@ -86,10 +86,12 @@ export function createI18n(initialLang = detectInitialLang()) {
     const meta = LANGUAGES.find((l) => l.code === current) || LANGUAGES[0];
     const title = t('meta.title');
     const desc = t('meta.description');
+    const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+    const urlLang = params ? (params.get('lang') || '').toLowerCase().slice(0, 2) : '';
     const canonicalUrl =
-      current === 'ja'
-        ? 'https://github30.github.io/neon-lean/'
-        : `https://github30.github.io/neon-lean/?lang=${current}`;
+      urlLang && SUPPORTED.has(urlLang) && urlLang !== 'ja'
+        ? `https://github30.github.io/neon-lean/?lang=${urlLang}`
+        : 'https://github30.github.io/neon-lean/';
 
     document.documentElement.lang = meta.bcp47;
     document.title = title;

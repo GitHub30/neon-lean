@@ -535,6 +535,7 @@ button {
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm), var(--inset-highlight);
   overflow: hidden;
+  contain: layout style;
 }
 
 .panel-header {
